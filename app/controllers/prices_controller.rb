@@ -6,6 +6,7 @@ class PricesController < ApplicationController
 
     if price.nil?
       price = Price.find_by(symbol: symbol)&.value
+      Rails.cache.write(cache_key(symbol), price, expires_in: 5.minutes) if price
     end
 
     if price

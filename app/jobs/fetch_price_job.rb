@@ -4,7 +4,10 @@ class FetchPriceJob < ApplicationJob
   def perform(symbol)
     price = CryptoPriceService.new(symbol).fetch_price
 
-    return unless price
+    unless price
+      Rails.logger.warn("Price fetch failed for #{symbol}")
+      return
+    end
 
     record = Price.find_or_initialize_by(symbol: symbol)
     record.update(value: price)
