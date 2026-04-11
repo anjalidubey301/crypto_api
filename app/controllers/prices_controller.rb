@@ -10,7 +10,7 @@ class PricesController < ApplicationController
     end
 
     if price
-      render json: { symbol: symbol, price: price }
+      render json: { symbol: symbol, price: price.to_f }
     else
       render json: { error: "Price not available" }, status: :not_found
     end
