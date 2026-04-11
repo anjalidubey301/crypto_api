@@ -9,7 +9,7 @@ class CryptoPriceService
   def fetch_price
     response = self.class.get("/simple/price", query: {
       ids: @symbol,
-      vs_currencies: 'usd'
+      vs_currencies: 'usd',
       x_cg_demo_api_key: "CG-u5ZvsvVpyous4vka8YZcQcAr"
     })
 
